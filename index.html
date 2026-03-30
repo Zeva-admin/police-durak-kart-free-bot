@@ -7,6 +7,9 @@
   <style>
     :root{
       --bg:#f3efe7;
+      --bg-grad-1:#faf7f1;
+      --bg-grad-2:#f7f2e8;
+      --bg-stripe:rgba(0,0,0,0.012);
       --frame:#eee6d9;
       --paper:#ffffff;
       --ink:#1a1a1a;
@@ -15,26 +18,42 @@
       --accent-2:#7a3b2f;
       --border:#e1d8c8;
       --shadow:rgba(0,0,0,0.08);
-      --soft:#f7f3ec;
-      --font-size:18.2px;
+      --soft:#fbfaf7;
+      --font-size:18.6px;
+    }
+    body[data-theme="dark"]{
+      --bg:#141414;
+      --bg-grad-1:#1c1c1c;
+      --bg-grad-2:#161616;
+      --bg-stripe:rgba(255,255,255,0.03);
+      --frame:#1d1d1d;
+      --paper:#1f1f1f;
+      --ink:#f1f1f1;
+      --muted:#b7b7b7;
+      --accent:#8bb4ff;
+      --accent-2:#ffb59e;
+      --border:#2d2d2d;
+      --shadow:rgba(0,0,0,0.45);
+      --soft:#212121;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{
       margin:0;
       background:
-        radial-gradient(1200px 600px at 10% -10%, #faf7f1 0, transparent 60%),
-        radial-gradient(1000px 500px at 90% 0%, #f7f2e8 0, transparent 55%),
-        repeating-linear-gradient(45deg, rgba(0,0,0,0.015) 0 2px, transparent 2px 6px),
+        radial-gradient(1200px 600px at 10% -10%, var(--bg-grad-1) 0, transparent 60%),
+        radial-gradient(1000px 500px at 90% 0%, var(--bg-grad-2) 0, transparent 55%),
+        repeating-linear-gradient(45deg, var(--bg-stripe) 0 2px, transparent 2px 6px),
         var(--bg);
       color:var(--ink);
       font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
       line-height:1.75;
       font-size:var(--font-size);
       letter-spacing:0.1px;
+      transition:background-color .2s ease, color .2s ease;
     }
     .frame{
-      max-width:1060px;
+      max-width:1080px;
       margin:22px auto;
       background:var(--frame);
       border:1px solid var(--border);
@@ -53,7 +72,7 @@
       gap:8px;
       padding:10px 14px;
       border-bottom:1px solid var(--border);
-      background:#fbfaf7;
+      background:var(--soft);
       align-items:center;
     }
     .dot{width:10px;height:10px;border-radius:50%}
@@ -67,7 +86,7 @@
       gap:12px;
       padding:10px 14px;
       border-bottom:1px solid var(--border);
-      background:#fbfaf7;
+      background:var(--soft);
     }
     .toolbar .title{
       font-size:12px;
@@ -76,7 +95,7 @@
     }
     .toolbar .btn{
       border:1px solid var(--border);
-      background:#ffffff;
+      background:var(--paper);
       color:var(--ink);
       padding:6px 10px;
       border-radius:10px;
@@ -84,11 +103,15 @@
       font-size:12px;
     }
     .toolbar .btn:active{transform:translateY(1px)}
+    .toolbar .group{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
     header{
       padding:26px 18px 18px;
       border-bottom:1px solid var(--border);
-      background:
-        linear-gradient(0deg, #ffffff 0%, #fbfaf7 100%);
+      background:linear-gradient(0deg, var(--paper) 0%, var(--soft) 100%);
     }
     .wrap{max-width:940px;margin:0 auto}
     h1{margin:0 0 8px;font-size:26px;letter-spacing:.2px}
@@ -101,28 +124,33 @@
       border-radius:999px;
       font-size:12px;
       color:var(--muted);
-      background:#fbfaf8;
+      background:var(--soft);
     }
     nav{
       margin:14px 0 8px;
       padding:10px 12px;
-      background:#fbfaf7;
+      background:var(--soft);
       border:1px solid var(--border);
       border-radius:12px;
       font-size:14px;
+      box-shadow:0 6px 14px rgba(0,0,0,0.04);
     }
     nav a{
       color:var(--accent);
       text-decoration:none;
-      margin-right:12px;
+      margin-right:8px;
       display:inline-block;
-      padding:4px 0;
-      border-bottom:1px dashed transparent;
+      padding:4px 8px;
+      border-radius:8px;
+      border:1px dashed transparent;
     }
-    nav a:hover{border-bottom-color:var(--accent)}
+    nav a:hover{
+      border-color:rgba(47,90,122,0.35);
+      background:rgba(47,90,122,0.08);
+    }
     main{padding:0 18px 22px}
     section{
-      background:var(--paper);
+      background:linear-gradient(180deg, var(--paper) 0%, var(--soft) 100%);
       border:1px solid var(--border);
       border-radius:12px;
       padding:16px 16px 8px;
@@ -136,14 +164,14 @@
     li{margin:6px 0;color:var(--muted)}
     .notice{
       border-left:3px solid var(--accent);
-      background:#f2f5f7;
+      background:rgba(47,90,122,0.08);
       padding:10px 12px;
       margin:10px 0;
-      color:#1f2b36;
+      color:var(--ink);
     }
     .notice.strong{
       border-left-color:var(--accent-2);
-      background:#faf3ef;
+      background:rgba(122,59,47,0.08);
     }
     .fine{font-size:12px;color:var(--muted)}
     footer{
@@ -153,7 +181,7 @@
       padding:16px 18px 28px;
     }
     @media (max-width: 720px){
-      body{font-size:16.5px}
+      body{font-size:16.7px}
       h1{font-size:22px}
       h2{font-size:18px}
       nav a{display:block;margin-right:0}
@@ -174,18 +202,19 @@
         <span class="dot green"></span>
       </div>
       <div class="toolbar">
-        <div class="title">Просмотр документа • Масштаб текста</div>
-        <div>
+        <div class="title">Просмотр документа • Масштаб: <span id="zoomLabel">100%</span></div>
+        <div class="group">
           <button class="btn" id="fontDown" type="button">A−</button>
           <button class="btn" id="fontUp" type="button">A+</button>
           <button class="btn" id="fontReset" type="button">Сброс</button>
+          <button class="btn" id="themeToggle" type="button">Тема: светлая</button>
         </div>
       </div>
       <header>
         <div class="wrap">
           <h1>Политика конфиденциальности и условия использования</h1>
           <div class="subtitle">Официальный документ, регулирующий работу Telegram‑бота, обработку данных и правила взаимодействия пользователей.</div>
-          <div class="badge">Версия 1.1 • Дата обновления: <span id="today">—</span></div>
+          <div class="badge">Версия 1.3 • Дата обновления: <span id="today">—</span></div>
         </div>
       </header>
 
@@ -200,7 +229,7 @@
           <a href="#liability">Ответственность</a>
           <a href="#indemnity">Возмещение ущерба</a>
           <a href="#disputes">Споры</a>
-          <a href="#jurisdiction">Юрисдикция</a>
+          <a href="#jurisdiction">Международность</a>
           <a href="#contact">Контакты</a>
         </nav>
 
@@ -209,12 +238,13 @@
           <p>Используя Telegram‑бота, вы подтверждаете, что внимательно прочитали и приняли настоящие условия. Если вы не согласны, прекратите использование сервиса.</p>
           <p>Администрация сохраняет право изменять функциональность, правила и тарифы без предварительного уведомления. Обновления вступают в силу с момента публикации.</p>
           <ul>
+            <li>Сервис доступен пользователям из разных стран, при этом каждый пользователь обязан соблюдать местное законодательство.</li>
             <li>Сервис предоставляется «как есть» без гарантий бесперебойной работы.</li>
             <li>Доступ может быть ограничен или прекращён при нарушении правил или подозрительной активности.</li>
             <li>Запрещены любые попытки вмешательства в работу сервиса, автоматизация и обход технических ограничений.</li>
           </ul>
           <div class="notice">Любая активность, создающая риск для сервиса, пользователей или инфраструктуры, является основанием для немедленного ограничения доступа.</div>
-          <div class="notice strong">Важно: никакой документ не может «запретить» гражданам обращаться в государственные органы или суд. Мы действуем строго в рамках закона и исполняем законные требования.</div>
+          <div class="notice strong">Никакой документ не может запретить обращения в государственные органы или суд. Мы действуем строго в рамках закона и исполняем законные требования.</div>
         </section>
 
         <section id="definitions">
@@ -315,8 +345,9 @@
         </section>
 
         <section id="jurisdiction">
-          <h2>10. Юрисдикция и применимое право</h2>
-          <p>Применимое право и подсудность определяются в соответствии с действующим законодательством. Если иное не согласовано, споры рассматриваются по месту регистрации администрации или по месту, предусмотренному законом.</p>
+          <h2>10. Международность и применимое право</h2>
+          <p>Документ действует для пользователей из любых стран. Пользователь обязан соблюдать местные нормы, включая правила платежей, возрастные ограничения и иные обязательные требования.</p>
+          <p>Если местное законодательство содержит императивные нормы, они имеют приоритет. В остальной части применимое право определяется коллизионными нормами и действующим законодательством.</p>
         </section>
 
         <section id="contact">
@@ -337,7 +368,7 @@
       var root = document.documentElement;
       var minSize = 15.5;
       var maxSize = 22.5;
-      var defaultSize = 18.2;
+      var defaultSize = 18.6;
       var stored = localStorage.getItem("policyFontSize");
       var current = stored ? parseFloat(stored) : defaultSize;
       if (isNaN(current)) current = defaultSize;
@@ -348,6 +379,14 @@
         current = Math.min(maxSize, Math.max(minSize, next));
         root.style.setProperty("--font-size", current + "px");
         localStorage.setItem("policyFontSize", current.toString());
+        updateZoom();
+      }
+
+      function updateZoom(){
+        var base = defaultSize;
+        var percent = Math.round((current / base) * 100);
+        var label = document.getElementById("zoomLabel");
+        if (label) label.textContent = percent + "%";
       }
 
       document.getElementById("fontDown").addEventListener("click", function(){
@@ -359,6 +398,29 @@
       document.getElementById("fontReset").addEventListener("click", function(){
         setSize(defaultSize);
       });
+
+      var themeBtn = document.getElementById("themeToggle");
+      function applyTheme(theme){
+        document.body.setAttribute("data-theme", theme);
+        localStorage.setItem("policyTheme", theme);
+        if (themeBtn){
+          themeBtn.textContent = theme === "dark" ? "Тема: тёмная" : "Тема: светлая";
+        }
+      }
+      var savedTheme = localStorage.getItem("policyTheme");
+      if (!savedTheme){
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        savedTheme = prefersDark ? "dark" : "light";
+      }
+      applyTheme(savedTheme);
+      if (themeBtn){
+        themeBtn.addEventListener("click", function(){
+          var next = document.body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(next);
+        });
+      }
+
+      updateZoom();
 
       var now = new Date();
       var dd = String(now.getDate()).padStart(2, "0");
