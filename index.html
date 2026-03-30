@@ -6,36 +6,46 @@
   <title>Политика конфиденциальности и условия использования</title>
   <style>
     :root{
-      --bg:#f4f1ea;
-      --frame:#efe9df;
+      --bg:#f3efe7;
+      --frame:#eee6d9;
       --paper:#ffffff;
-      --ink:#1b1b1b;
+      --ink:#1a1a1a;
       --muted:#4a4a4a;
       --accent:#2f5a7a;
-      --border:#e3dccf;
+      --accent-2:#7a3b2f;
+      --border:#e1d8c8;
       --shadow:rgba(0,0,0,0.08);
+      --soft:#f7f3ec;
+      --font-size:18.2px;
     }
     *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
     body{
       margin:0;
-      background:var(--bg);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #faf7f1 0, transparent 60%),
+        radial-gradient(1000px 500px at 90% 0%, #f7f2e8 0, transparent 55%),
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.015) 0 2px, transparent 2px 6px),
+        var(--bg);
       color:var(--ink);
       font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
-      line-height:1.65;
+      line-height:1.75;
+      font-size:var(--font-size);
+      letter-spacing:0.1px;
     }
     .frame{
-      max-width:1040px;
-      margin:20px auto;
+      max-width:1060px;
+      margin:22px auto;
       background:var(--frame);
       border:1px solid var(--border);
-      border-radius:18px;
+      border-radius:20px;
       padding:16px;
-      box-shadow:0 10px 30px var(--shadow);
+      box-shadow:0 18px 44px var(--shadow);
     }
     .document{
       background:var(--paper);
       border:1px solid var(--border);
-      border-radius:14px;
+      border-radius:16px;
       overflow:hidden;
     }
     .window-bar{
@@ -50,9 +60,35 @@
     .dot.red{background:#d05b5b}
     .dot.yellow{background:#d1a85b}
     .dot.green{background:#5bb07d}
+    .toolbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:10px 14px;
+      border-bottom:1px solid var(--border);
+      background:#fbfaf7;
+    }
+    .toolbar .title{
+      font-size:12px;
+      color:var(--muted);
+      letter-spacing:.2px;
+    }
+    .toolbar .btn{
+      border:1px solid var(--border);
+      background:#ffffff;
+      color:var(--ink);
+      padding:6px 10px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:12px;
+    }
+    .toolbar .btn:active{transform:translateY(1px)}
     header{
       padding:26px 18px 18px;
       border-bottom:1px solid var(--border);
+      background:
+        linear-gradient(0deg, #ffffff 0%, #fbfaf7 100%);
     }
     .wrap{max-width:940px;margin:0 auto}
     h1{margin:0 0 8px;font-size:26px;letter-spacing:.2px}
@@ -81,7 +117,9 @@
       margin-right:12px;
       display:inline-block;
       padding:4px 0;
+      border-bottom:1px dashed transparent;
     }
+    nav a:hover{border-bottom-color:var(--accent)}
     main{padding:0 18px 22px}
     section{
       background:var(--paper);
@@ -89,6 +127,7 @@
       border-radius:12px;
       padding:16px 16px 8px;
       margin:12px 0;
+      box-shadow:0 6px 14px rgba(0,0,0,0.03);
     }
     h2{margin:0 0 8px;font-size:20px}
     h3{margin:12px 0 6px;font-size:16px}
@@ -102,6 +141,10 @@
       margin:10px 0;
       color:#1f2b36;
     }
+    .notice.strong{
+      border-left-color:var(--accent-2);
+      background:#faf3ef;
+    }
     .fine{font-size:12px;color:var(--muted)}
     footer{
       text-align:center;
@@ -110,7 +153,7 @@
       padding:16px 18px 28px;
     }
     @media (max-width: 720px){
-      body{font-size:15px}
+      body{font-size:16.5px}
       h1{font-size:22px}
       h2{font-size:18px}
       nav a{display:block;margin-right:0}
@@ -118,6 +161,7 @@
       header{padding:20px 14px 14px}
       main{padding:0 14px 18px}
       section{padding:14px 14px 6px}
+      .toolbar{flex-direction:column; align-items:flex-start}
     }
   </style>
 </head>
@@ -129,11 +173,19 @@
         <span class="dot yellow"></span>
         <span class="dot green"></span>
       </div>
+      <div class="toolbar">
+        <div class="title">Просмотр документа • Масштаб текста</div>
+        <div>
+          <button class="btn" id="fontDown" type="button">A−</button>
+          <button class="btn" id="fontUp" type="button">A+</button>
+          <button class="btn" id="fontReset" type="button">Сброс</button>
+        </div>
+      </div>
       <header>
         <div class="wrap">
           <h1>Политика конфиденциальности и условия использования</h1>
-          <div class="subtitle">Официальный документ, регулирующий порядок работы Telegram‑бота, обработку данных и правила взаимодействия пользователей.</div>
-          <div class="badge">Версия 1.0 • Дата обновления: <span id="today">—</span></div>
+          <div class="subtitle">Официальный документ, регулирующий работу Telegram‑бота, обработку данных и правила взаимодействия пользователей.</div>
+          <div class="badge">Версия 1.1 • Дата обновления: <span id="today">—</span></div>
         </div>
       </header>
 
@@ -143,29 +195,32 @@
           <a href="#definitions">Определения</a>
           <a href="#privacy">Конфиденциальность</a>
           <a href="#payments">Платежи</a>
-          <a href="#rights">Права</a>
+          <a href="#rights">Права и запреты</a>
           <a href="#security">Безопасность</a>
           <a href="#liability">Ответственность</a>
+          <a href="#indemnity">Возмещение ущерба</a>
+          <a href="#disputes">Споры</a>
           <a href="#jurisdiction">Юрисдикция</a>
           <a href="#contact">Контакты</a>
         </nav>
 
         <section id="terms">
           <h2>1. Общие условия</h2>
-          <p>Используя Telegram‑бота, вы подтверждаете, что внимательно прочитали и принимаете настоящие условия. Если вы не согласны — прекратите использование сервиса.</p>
-          <p>Администрация сохраняет право изменять функциональность, порядок работы, правила и тарифы без предварительного уведомления. Обновления вступают в силу с момента публикации.</p>
+          <p>Используя Telegram‑бота, вы подтверждаете, что внимательно прочитали и приняли настоящие условия. Если вы не согласны, прекратите использование сервиса.</p>
+          <p>Администрация сохраняет право изменять функциональность, правила и тарифы без предварительного уведомления. Обновления вступают в силу с момента публикации.</p>
           <ul>
-            <li>Сервис предоставляется «как есть», без гарантий бесперебойной работы.</li>
+            <li>Сервис предоставляется «как есть» без гарантий бесперебойной работы.</li>
             <li>Доступ может быть ограничен или прекращён при нарушении правил или подозрительной активности.</li>
-            <li>Запрещены любые попытки вмешательства в работу сервиса, использование автоматизации и сторонних скриптов.</li>
+            <li>Запрещены любые попытки вмешательства в работу сервиса, автоматизация и обход технических ограничений.</li>
           </ul>
           <div class="notice">Любая активность, создающая риск для сервиса, пользователей или инфраструктуры, является основанием для немедленного ограничения доступа.</div>
+          <div class="notice strong">Важно: никакой документ не может «запретить» гражданам обращаться в государственные органы или суд. Мы действуем строго в рамках закона и исполняем законные требования.</div>
         </section>
 
         <section id="definitions">
           <h2>2. Определения</h2>
           <ul>
-            <li><b>Администрация</b> — лицо, управляющее ботом и ответственное за его работу.</li>
+            <li><b>Администрация</b> — лицо или группа лиц, управляющих ботом и ответственная за его работу.</li>
             <li><b>Пользователь</b> — любое лицо, взаимодействующее с ботом через Telegram.</li>
             <li><b>Сервис</b> — программный комплекс, включая бота, инфраструктуру и базу данных.</li>
             <li><b>Контент</b> — сообщения, данные, статистика и иные материалы, создаваемые в рамках работы бота.</li>
@@ -180,88 +235,141 @@
             <li>Telegram ID, никнейм, имя пользователя.</li>
             <li>Игровые события и статистика.</li>
             <li>История обращений в поддержку.</li>
-            <li>Информация о платежных транзакциях (без хранения реквизитов).</li>
+            <li>Информация о платежных транзакциях без хранения платёжных реквизитов.</li>
           </ul>
           <h3>3.2 Основания обработки</h3>
           <ul>
-            <li>Необходимость выполнения договора и предоставления сервиса.</li>
+            <li>Необходимость исполнения договора и предоставления сервиса.</li>
             <li>Защита законных интересов администрации.</li>
             <li>Выполнение требований законодательства.</li>
           </ul>
           <h3>3.3 Сроки хранения</h3>
-          <p>Данные хранятся в течение времени, необходимого для выполнения функций сервиса и обеспечения безопасности, либо дольше, если того требует закон.</p>
+          <p>Данные хранятся в течение времени, необходимого для работы сервиса и безопасности, либо дольше, если того требует закон.</p>
           <p class="fine">Вы можете запросить удаление данных, если это не нарушит закон или технические обязательства сервиса.</p>
+          <h3>3.4 Передача данных третьим лицам</h3>
+          <p>Данные могут обрабатываться техническими подрядчиками и платёжными сервисами в пределах, необходимых для работы бота. Мы не продаём персональные данные и не передаём их без законных оснований.</p>
         </section>
 
         <section id="payments">
           <h2>4. Платежи и расчёты</h2>
           <p>Оплата и выплаты осуществляются через официальные платёжные инструменты Telegram и/или @CryptoBot.</p>
           <ul>
-            <li>Администрация не хранит платёжные реквизиты пользователей.</li>
-            <li>Задержки платёжных систем не являются виной администрации.</li>
-            <li>Пользователь несёт ответственность за корректность суммы и назначения платежа.</li>
+            <li>Комиссии отображаются заранее или включены в сумму, если это указано в интерфейсе.</li>
+            <li>Сроки зачисления зависят от платёжного провайдера и сети.</li>
+            <li>Администрация не контролирует скорость работы сторонних платёжных систем.</li>
           </ul>
-          <div class="notice">В спорных случаях учитываются только данные, подтверждённые платёжной системой.</div>
+          <div class="notice">Все операции фиксируются для предотвращения мошенничества и разрешения спорных ситуаций.</div>
         </section>
 
         <section id="rights">
-          <h2>5. Права и обязанности сторон</h2>
-          <h3>5.1 Права пользователя</h3>
+          <h2>5. Права и запреты</h2>
+          <h3>5.1 Права администрации</h3>
           <ul>
-            <li>Получать доступ к сервису на условиях настоящих правил.</li>
-            <li>Обращаться в поддержку при возникновении вопросов.</li>
-            <li>Запрашивать сведения о хранимых данных в разумных пределах.</li>
+            <li>Приостанавливать доступ при подозрении на злоупотребления.</li>
+            <li>Требовать дополнительную проверку при риске мошенничества.</li>
+            <li>Временно менять функциональность ради стабильности и безопасности.</li>
           </ul>
-          <h3>5.2 Права администрации</h3>
+          <h3>5.2 Запрещённые действия</h3>
           <ul>
-            <li>Ограничивать доступ при нарушении правил.</li>
-            <li>Изменять правила и функциональность сервиса.</li>
-            <li>Фиксировать и анализировать инциденты безопасности.</li>
+            <li>Скрипты, боты, эмуляторы и любая автоматизация.</li>
+            <li>Попытки взлома, обхода правил и тестирования уязвимостей.</li>
+            <li>Оскорбления, угрозы, клевета и незаконный контент.</li>
           </ul>
         </section>
 
         <section id="security">
           <h2>6. Безопасность</h2>
-          <p>Администрация предпринимает меры по защите данных и инфраструктуры.</p>
+          <p>Мы применяем технические и организационные меры для защиты сервиса. Однако ни одна система не может гарантировать абсолютную безопасность.</p>
           <ul>
-            <li>Используются защищённые каналы передачи данных.</li>
-            <li>Доступ к критическим данным ограничен и контролируется.</li>
-            <li>Подозрительная активность отслеживается и пресекается.</li>
+            <li>Логи и мониторинг используются для защиты от злоупотреблений.</li>
+            <li>Доступ к данным ограничен принципом минимально необходимого.</li>
+            <li>Подозрительная активность блокируется автоматически или вручную.</li>
           </ul>
-          <div class="notice">Любая попытка компрометации сервиса влечёт немедленную блокировку и, при необходимости, передачу материалов в компетентные органы.</div>
         </section>
 
         <section id="liability">
-          <h2>7. Ограничение ответственности</h2>
-          <p>Администрация не несёт ответственности за прямые или косвенные убытки, возникшие в результате использования сервиса, а также за перебои в работе Telegram или платёжных сервисов.</p>
-          <p>Ответственность администрации ограничивается пределами, допускаемыми законодательством.</p>
+          <h2>7. Ответственность</h2>
+          <p>Сервис предоставляется без гарантий определённого результата. Пользователь принимает риски использования сервиса.</p>
+          <ul>
+            <li>Мы не несём ответственность за сбои, задержки, простои и последствия действий третьих лиц.</li>
+            <li>Мы не отвечаем за решения платёжных сервисов и сетей.</li>
+            <li>Любые обещания выгоды или выигрыша исключены, если прямо не указано в интерфейсе.</li>
+          </ul>
+          <div class="notice">Ограничение ответственности действует в максимально допустимых пределах по закону.</div>
+        </section>
+
+        <section id="indemnity">
+          <h2>8. Возмещение ущерба</h2>
+          <p>Пользователь обязуется возместить ущерб, причинённый администрации, сервису или третьим лицам в результате нарушения правил, злоупотреблений или незаконных действий пользователя.</p>
+        </section>
+
+        <section id="disputes">
+          <h2>9. Разрешение споров</h2>
+          <p>Мы стремимся решать вопросы мирно и быстро. Для договорных споров действует обязательный досудебный порядок.</p>
+          <ul>
+            <li>Претензия направляется в поддержку с описанием проблемы и доказательствами.</li>
+            <li>Срок рассмотрения претензии — до 15 рабочих дней.</li>
+            <li>При неполучении ответа спор может быть передан в суд в порядке, предусмотренном законом.</li>
+          </ul>
+          <div class="notice strong">Ничто в этом документе не ограничивает право пользователя обращаться в уполномоченные органы. Мы соблюдаем закон и взаимодействуем с компетентными органами при наличии законных оснований.</div>
         </section>
 
         <section id="jurisdiction">
-          <h2>8. Юрисдикция и применимое право</h2>
-          <p>Право, подлежащее применению, определяется местом нахождения администрации и нормами действующего законодательства.</p>
-          <p>Все споры рассматриваются в порядке, предусмотренном законом, с приоритетом досудебного урегулирования.</p>
+          <h2>10. Юрисдикция и применимое право</h2>
+          <p>Применимое право и подсудность определяются в соответствии с действующим законодательством. Если иное не согласовано, споры рассматриваются по месту регистрации администрации или по месту, предусмотренному законом.</p>
         </section>
 
         <section id="contact">
-          <h2>9. Контакты и обращения</h2>
-          <p>Вопросы и обращения принимаются через поддержку бота. Мы рассматриваем запросы добросовестно и в разумные сроки.</p>
-          <p class="fine">Данный документ не является юридической консультацией.</p>
+          <h2>11. Контакты</h2>
+          <p>Все обращения направляются через поддержку внутри Telegram‑бота. Для оперативности указывайте ваш Telegram ID, время события и краткое описание проблемы.</p>
+          <p class="fine">Актуальная версия документа действует с даты, указанной в шапке. Мы рекомендуем периодически проверять обновления.</p>
         </section>
       </main>
 
       <footer>
-        © <span id="year">—</span> Telegram‑бот • Все права защищены
+        © <span id="year">—</span> Администрация сервиса. Все права защищены.
       </footer>
     </div>
   </div>
 
   <script>
-    const now = new Date();
-    const pad = (n) => String(n).padStart(2, "0");
-    const dateText = `${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()}`;
-    document.getElementById("today").textContent = dateText;
-    document.getElementById("year").textContent = now.getFullYear();
+    (function(){
+      var root = document.documentElement;
+      var minSize = 15.5;
+      var maxSize = 22.5;
+      var defaultSize = 18.2;
+      var stored = localStorage.getItem("policyFontSize");
+      var current = stored ? parseFloat(stored) : defaultSize;
+      if (isNaN(current)) current = defaultSize;
+      current = Math.min(maxSize, Math.max(minSize, current));
+      root.style.setProperty("--font-size", current + "px");
+
+      function setSize(next){
+        current = Math.min(maxSize, Math.max(minSize, next));
+        root.style.setProperty("--font-size", current + "px");
+        localStorage.setItem("policyFontSize", current.toString());
+      }
+
+      document.getElementById("fontDown").addEventListener("click", function(){
+        setSize(current - 0.4);
+      });
+      document.getElementById("fontUp").addEventListener("click", function(){
+        setSize(current + 0.4);
+      });
+      document.getElementById("fontReset").addEventListener("click", function(){
+        setSize(defaultSize);
+      });
+
+      var now = new Date();
+      var dd = String(now.getDate()).padStart(2, "0");
+      var mm = String(now.getMonth() + 1).padStart(2, "0");
+      var yyyy = now.getFullYear();
+      var today = dd + "." + mm + "." + yyyy;
+      var todayEl = document.getElementById("today");
+      if (todayEl) todayEl.textContent = today;
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(yyyy);
+    })();
   </script>
 </body>
 </html>
